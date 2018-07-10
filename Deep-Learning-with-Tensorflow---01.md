@@ -15,6 +15,7 @@
 
 ## 학습 패러다임
 ![](http://solarisailab.com/wp-content/uploads/2017/06/supervsied_unsupervised_reinforcement.jpg)
+
 http://solarisailab.com/archives/1785
 ### 지도학습(supervised learning)
   - 정의
@@ -37,7 +38,7 @@ http://solarisailab.com/archives/1785
     - 정확도 계산
       - 레이블이 설정된 두번째 예제집합(테스트 집합)을 사용해 정분류된 비율과 오분류된 비율로 계산
 
-### 비지도학습
+### 비지도학습 (unsupervised learning)
   - 정의
     - 특정입력에 대해서 올바른 정답이 없는 데이터 집합이 주어지는 경우의 학습
     - 입력갑의 출력에 대한 정답을 가지고 있지 않을 때 데이터셋을 클러스터로 분리하는 학습
@@ -51,7 +52,7 @@ http://solarisailab.com/archives/1785
       - 군집화 절차
         - 두객체간에 유사도 계산 방법을 정의한 후 다른 군집의 개게와 비교해 상대적으로 더 유사한 개체 군집을 찾아 내는 것
 
-### 강화학습
+### 강화학습 (reinforcement learning)
   - 정의
     - 환경과의 상호작용을 통해 시스템을 학습시키는 과정에 초점을 두는 인공지는 방법
     - 에이전트가 주어진 환경(state)에 대해 어떤 행동(action)을 취하고 이로 부터 어떤 보상(reward)을 얻으면서 학습
@@ -72,5 +73,5 @@ http://solarisailab.com/archives/1785
       - 인공신경망의 각층을 먼저 비지도 학습방법을 통해 손질하는 전처리(pretrainig) 과정을 거친 데이터를 여러층 쌓야 올려 최적화 수행
       - 선형 맞춤 (linear fitting)과 비선형 변환 (nonlinear transformation or activation)을 반복해 쌓아올린 구조
         - "데이터를 잘 구분할 수 있는 선을 긋고(clustering), 이 공간들을 잘 왜곡해 합하는 것을 반복하는 구조"
-        ![](https://4.bp.blogspot.com/-Ih2IEYFVMBI/VV9qDuYfdsI/AAAAAAAAdZg/fNfo9P6Gmsk/s400/20150522_133023.png)  
-        http://t-robotics.blogspot.com/2015/05/deep-learning.html#.W0Sc5FOFMu8
+      ![](https://4.bp.blogspot.com/-Ih2IEYFVMBI/VV9qDuYfdsI/AAAAAAAAdZg/fNfo9P6Gmsk/s400/20150522_133023.png)  
+      http://t-robotics.blogspot.com/2015/05/deep-learning.html#.W0Sc5FOFMu8

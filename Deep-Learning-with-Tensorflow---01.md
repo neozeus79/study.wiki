@@ -15,6 +15,7 @@
 
 ## 학습 패러다임
 ![](http://solarisailab.com/wp-content/uploads/2017/06/supervsied_unsupervised_reinforcement.jpg)
+http://solarisailab.com/archives/1785
 ### 지도학습(supervised learning)
   - 정의
     - 정답(레이블)이 정해진 상태에서 학습을 시키는 방법
@@ -60,3 +61,16 @@
     - 성능 개선
       - 이전 단계(preceding steps) 경험을 이용해 성능을 개선
     - 동적인 상태에서 데이터를 수집하는 과정까지 포함되어 있는 알고리즘
+
+## 딥러닝
+ - 정의
+    - 상대적으로 깊은 수준에서 이전 수준의 결과를 입력 받아 변환하고 추상화하여 작업을 수정하는 것을 여러 수준에 걸쳐서 반복하는 작업을 수정하는 학습 모델
+ - 비고
+    - 수준별 학습에 대한 통찰력을 뇌가 정보를 처리하고 학습하며 외부 자극에 반응하는 방식에 영감을 얻음
+    - 인공 신경망(artifitial neural network, ANN)과 유사
+    - 학습 방법
+      - 인공신경망의 각층을 먼저 비지도 학습방법을 통해 손질하는 전처리(pretrainig) 과정을 거친 데이터를 여러층 쌓야 올려 최적화 수행
+      - 선형 맞춤 (linear fitting)과 비선형 변환 (nonlinear transformation or activation)을 반복해 쌓아올린 구조
+        - "데이터를 잘 구분할 수 있는 선을 긋고(clustering), 이 공간들을 잘 왜곡해 합하는 것을 반복하는 구조"
+        ![](https://4.bp.blogspot.com/-Ih2IEYFVMBI/VV9qDuYfdsI/AAAAAAAAdZg/fNfo9P6Gmsk/s400/20150522_133023.png)  
+        http://t-robotics.blogspot.com/2015/05/deep-learning.html#.W0Sc5FOFMu8

@@ -70,8 +70,21 @@ http://solarisailab.com/archives/1785
     - 수준별 학습에 대한 통찰력을 뇌가 정보를 처리하고 학습하며 외부 자극에 반응하는 방식에 영감을 얻음
     - 인공 신경망(artifitial neural network, ANN)과 유사
     - 학습 방법
-      - 인공신경망의 각층을 먼저 비지도 학습방법을 통해 손질하는 전처리(pretrainig) 과정을 거친 데이터를 여러층 쌓야 올려 최적화 수행
+      - 인공신경망의 각층을 먼저 비지도 학습방법을 통해 손질하는 전처리(pre-trainig) 과정을 거친 데이터를 여러층 쌓야 올려 최적화 수행
       - 선형 맞춤 (linear fitting)과 비선형 변환 (nonlinear transformation or activation)을 반복해 쌓아올린 구조
         - "데이터를 잘 구분할 수 있는 선을 긋고(clustering), 이 공간들을 잘 왜곡해 합하는 것을 반복하는 구조"
       ![](https://4.bp.blogspot.com/-Ih2IEYFVMBI/VV9qDuYfdsI/AAAAAAAAdZg/fNfo9P6Gmsk/s400/20150522_133023.png)  
       http://t-robotics.blogspot.com/2015/05/deep-learning.html#.W0Sc5FOFMu8
+
+## 딥러닝의 역사
+ - 인공신경망과 동일한 과정을 거쳐 발전하였음.(1940년대에 개발 됨)
+   - 초기 인공신경망이 외면 받은 이유? '최적화의 어려움'
+     - 수만개의 뉴론이 수백만개의 선에 연결되고 이 선들에 적당한 값을 할당하여 최적화 알고리즘을 통해 최적값을 찾는데, 잘못된 최적값을 찾으면 해결 방법이 없었음.(처음부터 다시?)
+ - 부활의 일등 공신 : 제프리 힌턴 등장
+   - 최적화는 전처리 과정(pre-traingig)을 통해 해결이 가능하다.
+   - 인공신경망의 각층을 먼저 비지도학습 방법을 통해 잘 손질해 주고, 그렇게 전 처리한 데이터를 여러층 쌓아 올려서 최적화 수행
+     "A fast learning algorithm for deep belief net" 논문을 통해 발표
+
+## 적용 분야
+ - 음성 인식, 패턴 검색 특히 이미지 인식에 사용.
+ - 여러 수준별로 학습하는 특성으로 인해 이미지의 다양한 영역을 처리하고 대상 이미지를 정확하게 분류 할 수 있음.

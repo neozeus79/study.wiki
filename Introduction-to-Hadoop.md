@@ -120,10 +120,36 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
     * 사용자가 실행한 MapReduce 프로그램과 하둡에서 제공하는 맵리듀스 API 의미
   * JobTracker
     * client가 하둡으로 실행을 요청하는 맵리듀스 프로그램을 Job이라는 하나의 작업 단위로 관리
-
+    * hadoop cluster에 등록된 전체 잡의 스케쥴을 관리. 모니터링
+    * 하둡 클러스터 전체에서 하나의 JobTrancker가 실행되며, 보통 NameNode 서버에서 실행
+  * TaskTracker
+    * client가 요청한 MR프로그램 실행하는 역할을 하고, Hadoop의 DataNode 서버에서 실행
+  * 동작
+    1. 사용자가 새로운 Job 요청 하면, 처리에 필요한 Map, Reduce 실행 개수(slot 수) 계산
+    2. 어떤 TaskTracker에서 실행할지 결정
+    3. TaskTracker에 Job 할당
+    4. TaskTracker는 JobTracker의 작업 수행 요청을 받아 요청한 slot개수 만큼 Task 생성하고 신규 JVM 구동해서 MR프로그램 실행
+    5. JobTracker와 TaskTracker는 HeartBeat 메소드를 이용하여 네트워크 통신을 통해 Task의 상태 와 작업 실행 정보를 주고 받음
+    6. TaskTracker 장애 발생하면 다른 TaskTracker를 찾아서 재실행
+      
 * MapReduce DataFlow
-  * 개념
-    * Map: 입력 파일을 한줄 씩 읽어서 데이터를 변형(Transformation)
-    * Reduce: 맵의 결과 데이터를 집계 (Aggregation)
+  * Map 단계: 입력 파일을 한줄 씩 읽어서 데이터를 변형(Transformation)
+    1. 입력 데이터를 고정된 크기로 분리(input-split)
+      * 저장된 블록을 다시 분리하는 것은 아님(가상분리)
+    2. input-split은 Map task의 입력 데이터로 전달
+    3. MapTask는 input-split의 데이터를 레코드 단위로 맵함수 실행
+    4. MapTask 출력 데이터는 TaskTracker가 실행되는 로컬 디스크에 저장됨.
+      * 출력시 출력키를 기준으로 정렬
+      * HDFS에 저장되지 않고 로컬 디스크에 저장하는 이유는 중간데이터이기 때문에 영구 보관할 필요 없어서 이며, 작업이 완료 되면 삭제됨
+  * Suffle 단계 : MapTask의 출력 데이터가 ReduceTask에게 전달되는 일련의 과정
+    1. 파티셔너가 맵 출력레코드의 출력키 해시값을 구한다.(default: hash(key) % reduce 개수)
+      * 각 해쉬값은 레코드가 속하는 파티션 번호로 사용
+      * 파티션은 실행할 리듀스 개수만큼 생성
+    2. 파티셔닝된 Map 출력데이터는 네트워크를 통해 ReduceTask에 전달
+      * 처리할 데이터가 모두 모일때 까지 대기했다가 모두 모이면 데이터를 정렬하고 입력 데이터로 병합
+    3. ReduceTask는 병합된 데이터를 레코드 단위로 읽음     
+  * Reduce 단계: 맵의 결과 데이터를 집계 (Aggregation)하고 사용자에게 전달할 출력 파일 생성
+    1. ReduceTask는 사용자가 정의한 Reduce함수를 레코드 단위로 실행
+    2. 출력 데이터는 Reduce 개수만큼 파일 생성되어 HDFS에 저장 됨.
     ![](https://t1.daumcdn.net/cfile/tistory/2133764B54F929D108)
  

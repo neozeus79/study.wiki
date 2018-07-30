@@ -62,7 +62,7 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
     * RDBMS가 엔티티간의 관계에 중점을 두고 테이블 구조를 설계하는 방식이라면,
     * NoSQL은 키와 값의 쌍으로만 이루어짐. 인덱스와 데이터로 분리되어 별도로 운영됨. 조인이 없고, 데이터를 하나의 집합된 형태로 저장함(RBBMS는 row 단위), 샤딩이라는 기능이 있어서 데이터를 분할해 다른 서버에 나누어 저장
 
-# Hadoop 구성 요소
+# Hadoop1 구성 요소
 ## HDFS (Hadoop Distributed File System)
 * 특징
   * 장애 복구 
@@ -153,3 +153,22 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
     2. 출력 데이터는 Reduce 개수만큼 파일 생성되어 HDFS에 저장 됨.
     ![](https://t1.daumcdn.net/cfile/tistory/2133764B54F929D108)
  
+# Hadoop2
+## Yarn
+
+![](https://t1.daumcdn.net/cfile/tistory/2738573E57297D1C03)
+
+* Yarn 등장 배경
+  * MapReduce 의 SPOF(Single Point of Failure, 단일 고장점): JobTracker
+    * 클라이언트가 job을 실행 하려면 반드시 JobTracker가 실행 중이어야 함.
+    * JobTracker의 메모리 이슈 
+      * JobTracker는 메모리 상에 전체 실행 정보 유지하는데 메모리에 많은 정보를 유지 하다보니 많은 메모리가 필요해서 JobTracker의 메모리가 부족하면 Job 상태 모니터링이 어렵고, 새로운 Job의 실행을 요청 할 수 없음.
+  * MapReduce 리소스 관리 방식 문제
+    * MR은 slot(Map/Reduce slot)이라는 개념으로 클러스터에서 실행하는 Task 수 관리하는데, Map이나 Reduce로 작업이 몰리면 다른 작업이 수행하지 못해 잉여 자원이 되어 리소스가 낭비된다.
+  * 클러스터 확장 한계
+    * 최대 단일 클러스터는 4,000개, 최대 동시 Task 수는 40,000 개가 한계
+  * MapReduce 프레임워크만 지원
+  * 버전 통일 제약
+    * MR job 실행을 요청하는 클라이언트와 MR 클러스터의 버전 일치 필요
+* Yarn 목표
+

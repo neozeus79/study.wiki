@@ -204,4 +204,10 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
       
   * 동작
     1. client 가 Resource Manager 에게 Application 실행 요청
-    2. Resource Manager 
+    2. Resource Manager 는 Node Manager를 통해 Application Master 실행 요청
+    3. Application Master 는 Resource Manager 에게 실행 가능한 container 정보 요청
+    4. Resource Manager에게 전달 받은 container 정보를 가지고 해당 서버의 Node Manager 에게 Application 실행을 위한 container 생성 요청
+    5. Node Manager는 container 생성 후 Application 실행
+    6. Application 실행이 완료 되면 Application Master 에게 전달
+    7. Application Master 는 Resource Manager 에게 리소스 반환 요청
+    8. Resource Manager가 해당 서버의 Node Manager를 통해 Container 리소스 반환

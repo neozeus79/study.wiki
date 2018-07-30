@@ -90,7 +90,7 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
       * 클라이언트와 네임노드의 통신 감소        
 
 ![](http://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-hdfs/images/hdfsarchitecture.png)
-
+![](http://cfile7.uf.tistory.com/image/27546A4158DE1C072E7DAC)
   * NameNode (master)
     * 기능
       * 메타데이터 관리
@@ -171,4 +171,37 @@ https://t1.daumcdn.net/cfile/tistory/125FFF3A50A709C41C
   * 버전 통일 제약
     * MR job 실행을 요청하는 클라이언트와 MR 클러스터의 버전 일치 필요
 * Yarn 목표
+  * JobTracker 주요 기능 추상화
+    * 클러스터 resource 관리, Application life-cycle 관리로 기능 분리
+  * 다양한 데이터 처리 Application 수용
+    * MR= MR API로 구현된 프로그램만 수용 가능
+    * Yarn= 실행 요청 Application 모두 수용 가능. MR도 Yarn에서 실행되는 Application 으로 인식
+* Yarn 특징
+  * 확장성
+    * 단일 클러스터 규모 10,000 노드까지 확장.
+  * 클러스터 resource 활용 개선
+    * Resource Manager라는 신규 컴포넌트 개발하여 cpu, memory, disk, network 등 실제 가용 단위 자원을 관리하고 실행 Application에 자원 분배
+  * 워크로드 확장
+    * MR외 interactive 질의, 실시간 처리, 그래프 알고리즘 등 다양한 워크로드 확정 가능
+  * MapReduce 호환성
+    * hadoop1 에서 수행되던 MR 코드를 수정 없이 그대로 사용 가능.
+* Yarn 아키텍쳐
 
+![](https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/yarn_architecture.gif )
+  * 주요 기능
+    * Resource Manager 
+      * 글로벌 스케쥴러
+      * 전체 클러스터에서 가용한 모든 시스템 자원 관리
+      * 실행되는 application이 리소스를 요청하면, 이를 적절하게 분배. 리소스 사용 상태 모니터링
+    * Node Manager
+      * MR의 Task Tracker 역할
+      * container 를 실행하고 container life cycle 관리
+    * Container 
+      * Node Manager가 실행되는 서버의 시스템 자원을 표현
+      * MR 이 TaskTracker 에서 task 단위로 실행 되었다면, Yarn 에서는 NodeManager 에서 Container 단위로 application 실행
+    * Application Master
+      * 하나의 Application 을 관리하는 Master 서버
+      
+  * 동작
+    1. client 가 Resource Manager 에게 Application 실행 요청
+    2. Resource Manager 
